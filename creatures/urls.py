@@ -1,9 +1,19 @@
 from django.urls import path
 
-from . import views
+from .views import (
+    CreatureCreateView,
+    CreatureDeleteView,
+    CreatureDetailView,
+    CreatureListView,
+    CreatureUpdateView,
+)
 
 app_name = 'creatures'
 
 urlpatterns = [
-    path('', views.temporary_home, name='home'),
+    path('', CreatureListView.as_view(), name='list'),
+    path('crear/', CreatureCreateView.as_view(), name='create'),
+    path('<int:pk>/', CreatureDetailView.as_view(), name='detail'),
+    path('<int:pk>/editar/', CreatureUpdateView.as_view(), name='update'),
+    path('<int:pk>/eliminar/', CreatureDeleteView.as_view(), name='delete'),
 ]

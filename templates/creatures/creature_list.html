@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}Catálogo de criaturas{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div>
+        <p class="eyebrow">Mystale Labs</p>
+        <h1>Catálogo de criaturas energéticas</h1>
+        <p class="hero-text">
+            Registro interno de entidades observadas en campo. Filtra por elemento y revisa sus estadísticas de combate.
+        </p>
+    </div>
+    <a href="{% url 'creatures:create' %}" class="button button--primary">Registrar criatura</a>
+</section>
+
+<section class="panel">
+    <form method="get" class="filter-form">
+        <div class="filter-group">
+            <label for="element">Filtrar por elemento</label>
+            <select name="element" id="element" class="form-select">
+                <option value="">Todos</option>
+                {% for value, label in elements %}
+                    <option value="{{ value }}" {% if selected_element == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
+        <div class="filter-actions">
+            <button type="submit" class="button button--primary">Aplicar filtro</button>
+            <a href="{% url 'creatures:list' %}" class="button button--ghost">Limpiar</a>
+        </div>
+    </form>
+</section>
+
+<section class="creature-grid">
+    {% for creature in creatures %}
+        <article class="creature-card element-{{ creature.element }}">
+            <div class="creature-card__top">
+                <span class="badge">{{ creature.get_element_display }}</span>
+                <span class="threat threat-{{ creature.threat_level|lower }}">Nivel {{ creature.threat_level }}</span>
+            </div>
+
+            <h2>{{ creature.name }}</h2>
+            <p class="description">{{ creature.field_description|truncatechars:120 }}</p>
+
+            <div class="stats-grid">
+                <div><span>HP</span><strong>{{ creature.hp }}</strong></div>
+                <div><span>ATK</span><strong>{{ creature.attack }}</strong></div>
+                <div><span>DEF</span><strong>{{ creature.defense }}</strong></div>
+                <div><span>SPD</span><strong>{{ creature.speed }}</strong></div>
+                <div><span>Sp. ATK</span><strong>{{ creature.special_attack }}</strong></div>
+                <div><span>Sp. DEF</span><strong>{{ creature.special_defense }}</strong></div>
+            </div>
+
+            <div class="card-actions">
+                <a href="{% url 'creatures:detail' creature.pk %}" class="button button--ghost">Ver detalle</a>
+                <a href="{% url 'creatures:update' creature.pk %}" class="button button--ghost">Editar</a>
+            </div>
+        </article>
+    {% empty %}
+        <div class="empty-state">
+            <h2>No hay criaturas registradas</h2>
+            <p>Agrega la primera criatura para comenzar el catálogo.</p>
+            <a href="{% url 'creatures:create' %}" class="button button--primary">Crear primera criatura</a>
+        </div>
+    {% endfor %}
+</section>
+{% endblock %}

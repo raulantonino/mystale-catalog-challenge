@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ creature.name }}{% endblock %}
+
+{% block content %}
+<article class="detail-card element-{{ creature.element }}">
+    <div class="detail-header">
+        <div>
+            <p class="eyebrow">{{ creature.get_element_display }}</p>
+            <h1>{{ creature.name }}</h1>
+        </div>
+        <span class="threat threat-{{ creature.threat_level|lower }}">Nivel {{ creature.threat_level }}</span>
+    </div>
+
+    <p class="detail-description">{{ creature.field_description }}</p>
+
+    <section class="panel">
+        <h2>Estadísticas de combate</h2>
+        <div class="stats-grid">
+            <div><span>HP</span><strong>{{ creature.hp }}</strong></div>
+            <div><span>Ataque</span><strong>{{ creature.attack }}</strong></div>
+            <div><span>Defensa</span><strong>{{ creature.defense }}</strong></div>
+            <div><span>Velocidad</span><strong>{{ creature.speed }}</strong></div>
+            <div><span>Ataque especial</span><strong>{{ creature.special_attack }}</strong></div>
+            <div><span>Defensa especial</span><strong>{{ creature.special_defense }}</strong></div>
+        </div>
+
+        <div class="average-box">
+            <span>Promedio de estadísticas</span>
+            <strong>{{ creature.average_stats }}</strong>
+        </div>
+    </section>
+
+    <div class="detail-actions">
+        <a href="{% url 'creatures:list' %}" class="button button--ghost">Volver al catálogo</a>
+        <a href="{% url 'creatures:update' creature.pk %}" class="button button--primary">Editar</a>
+        <a href="{% url 'creatures:delete' creature.pk %}" class="button button--danger">Eliminar</a>
+    </div>
+</article>
+{% endblock %}
