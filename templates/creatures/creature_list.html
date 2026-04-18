@@ -8,7 +8,7 @@
         <p class="eyebrow">Mystale Labs</p>
         <h1>Catálogo de criaturas energéticas</h1>
         <p class="hero-text">
-            Registro interno de entidades observadas en campo. Filtra por elemento y revisa sus estadísticas de combate.
+            Registro interno de entidades observadas en campo. Filtra por elemento y nivel de amenaza.
         </p>
     </div>
     <a href="{% url 'creatures:create' %}" class="button button--primary">Registrar criatura</a>
@@ -26,8 +26,18 @@
             </select>
         </div>
 
+        <div class="filter-group">
+            <label for="threat_level">Filtrar por amenaza</label>
+            <select name="threat_level" id="threat_level" class="form-select">
+                <option value="">Todos</option>
+                {% for value, label in threat_levels %}
+                    <option value="{{ value }}" {% if selected_threat_level == value %}selected{% endif %}>Nivel {{ label }}</option>
+                {% endfor %}
+            </select>
+        </div>
+
         <div class="filter-actions">
-            <button type="submit" class="button button--primary">Aplicar filtro</button>
+            <button type="submit" class="button button--primary">Aplicar filtros</button>
             <a href="{% url 'creatures:list' %}" class="button button--ghost">Limpiar</a>
         </div>
     </form>
@@ -60,9 +70,15 @@
         </article>
     {% empty %}
         <div class="empty-state">
-            <h2>No hay criaturas registradas</h2>
-            <p>Agrega la primera criatura para comenzar el catálogo.</p>
-            <a href="{% url 'creatures:create' %}" class="button button--primary">Crear primera criatura</a>
+            {% if selected_element or selected_threat_level %}
+                <h2>No hay resultados para esos filtros</h2>
+                <p>Prueba otra combinación de elemento y nivel de amenaza.</p>
+                <a href="{% url 'creatures:list' %}" class="button button--primary">Ver todo el catálogo</a>
+            {% else %}
+                <h2>No hay criaturas registradas</h2>
+                <p>Agrega la primera criatura para comenzar el catálogo.</p>
+                <a href="{% url 'creatures:create' %}" class="button button--primary">Crear primera criatura</a>
+            {% endif %}
         </div>
     {% endfor %}
 </section>

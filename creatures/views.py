@@ -15,9 +15,14 @@ class CreatureListView(ListView):
     def get_queryset(self):
         queryset = Creature.objects.all()
 
-        selected_element = self.request.GET.get('element')
+        selected_element = self.request.GET.get('element', '')
+        selected_threat_level = self.request.GET.get('threat_level', '')
+
         if selected_element:
             queryset = queryset.filter(element=selected_element)
+
+        if selected_threat_level:
+            queryset = queryset.filter(threat_level=selected_threat_level)
 
         queryset = queryset.annotate(
             threat_order=Case(
@@ -36,7 +41,9 @@ class CreatureListView(ListView):
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
         context['elements'] = ElementChoices.choices
+        context['threat_levels'] = ThreatLevelChoices.choices
         context['selected_element'] = self.request.GET.get('element', '')
+        context['selected_threat_level'] = self.request.GET.get('threat_level', '')
         return context
 
 
