@@ -110,8 +110,8 @@ Mystale/
 ### 1. Clonar el repositorio
 
 ```bash
-git clone <URL_DEL_REPOSITORIO>
-cd Mystale
+git clone https://github.com/raulantonino/mystale-catalog-challenge.git
+cd mystale-catalog-challenge
 ```
 
 ### 2. Crear y activar entorno virtual
