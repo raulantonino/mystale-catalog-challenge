@@ -5,7 +5,7 @@
 {% block content %}
 <section class="hero">
     <div>
-        <p class="eyebrow">Mystale Labs</p>
+        <p class="eyebrow">Mystale Labs / Internal Registry</p>
         <h1>Catálogo de criaturas energéticas</h1>
         <p class="hero-text">
             Registro interno de entidades observadas en campo. Filtra por elemento y nivel de amenaza.
@@ -14,10 +14,10 @@
     <a href="{% url 'creatures:create' %}" class="button button--primary">Registrar criatura</a>
 </section>
 
-<section class="panel">
+<section class="panel filters-panel">
     <form method="get" class="filter-form">
         <div class="filter-group">
-            <label for="element">Filtrar por elemento</label>
+            <label for="element">Elemento</label>
             <select name="element" id="element" class="form-select">
                 <option value="">Todos</option>
                 {% for value, label in elements %}
@@ -27,7 +27,7 @@
         </div>
 
         <div class="filter-group">
-            <label for="threat_level">Filtrar por amenaza</label>
+            <label for="threat_level">Amenaza</label>
             <select name="threat_level" id="threat_level" class="form-select">
                 <option value="">Todos</option>
                 {% for value, label in threat_levels %}
@@ -45,22 +45,48 @@
 
 <section class="creature-grid">
     {% for creature in creatures %}
-        <article class="creature-card element-{{ creature.element }}">
+        <article class="creature-card element-{{ creature.element }} threat-card-{{ creature.threat_level|lower }}">
             <div class="creature-card__top">
-                <span class="badge">{{ creature.get_element_display }}</span>
+                <div class="card-meta">
+                    <span class="badge">{{ creature.get_element_display }}</span>
+                    <span class="card-id">AVG {{ creature.average_stats }}</span>
+                </div>
                 <span class="threat threat-{{ creature.threat_level|lower }}">Nivel {{ creature.threat_level }}</span>
             </div>
 
             <h2>{{ creature.name }}</h2>
             <p class="description">{{ creature.field_description|truncatechars:120 }}</p>
 
-            <div class="stats-grid">
-                <div><span>HP</span><strong>{{ creature.hp }}</strong></div>
-                <div><span>ATK</span><strong>{{ creature.attack }}</strong></div>
-                <div><span>DEF</span><strong>{{ creature.defense }}</strong></div>
-                <div><span>SPD</span><strong>{{ creature.speed }}</strong></div>
-                <div><span>Sp. ATK</span><strong>{{ creature.special_attack }}</strong></div>
-                <div><span>Sp. DEF</span><strong>{{ creature.special_defense }}</strong></div>
+            <div class="stats-grid stats-grid--compact">
+                <div class="stat-box">
+                    <div class="stat-head"><span>HP</span><strong>{{ creature.hp }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.hp }}%;"></div></div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-head"><span>ATK</span><strong>{{ creature.attack }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.attack }}%;"></div></div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-head"><span>DEF</span><strong>{{ creature.defense }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.defense }}%;"></div></div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-head"><span>SPD</span><strong>{{ creature.speed }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.speed }}%;"></div></div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-head"><span>SP. ATK</span><strong>{{ creature.special_attack }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.special_attack }}%;"></div></div>
+                </div>
+
+                <div class="stat-box">
+                    <div class="stat-head"><span>SP. DEF</span><strong>{{ creature.special_defense }}</strong></div>
+                    <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.special_defense }}%;"></div></div>
+                </div>
             </div>
 
             <div class="card-actions">

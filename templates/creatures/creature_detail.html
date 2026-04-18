@@ -3,31 +3,53 @@
 {% block title %}{{ creature.name }}{% endblock %}
 
 {% block content %}
-<article class="detail-card element-{{ creature.element }}">
+<article class="detail-card element-{{ creature.element }} threat-card-{{ creature.threat_level|lower }}">
     <div class="detail-header">
         <div>
-            <p class="eyebrow">{{ creature.get_element_display }}</p>
+            <p class="eyebrow">{{ creature.get_element_display }} / FIELD ENTRY</p>
             <h1>{{ creature.name }}</h1>
         </div>
-        <span class="threat threat-{{ creature.threat_level|lower }}">Nivel {{ creature.threat_level }}</span>
+        <div class="detail-side">
+            <span class="threat threat-{{ creature.threat_level|lower }}">Nivel {{ creature.threat_level }}</span>
+            <span class="card-id">AVG {{ creature.average_stats }}</span>
+        </div>
     </div>
 
     <p class="detail-description">{{ creature.field_description }}</p>
 
-    <section class="panel">
+    <section class="panel detail-panel">
         <h2>Estadísticas de combate</h2>
-        <div class="stats-grid">
-            <div><span>HP</span><strong>{{ creature.hp }}</strong></div>
-            <div><span>Ataque</span><strong>{{ creature.attack }}</strong></div>
-            <div><span>Defensa</span><strong>{{ creature.defense }}</strong></div>
-            <div><span>Velocidad</span><strong>{{ creature.speed }}</strong></div>
-            <div><span>Ataque especial</span><strong>{{ creature.special_attack }}</strong></div>
-            <div><span>Defensa especial</span><strong>{{ creature.special_defense }}</strong></div>
-        </div>
 
-        <div class="average-box">
-            <span>Promedio de estadísticas</span>
-            <strong>{{ creature.average_stats }}</strong>
+        <div class="stats-grid">
+            <div class="stat-box">
+                <div class="stat-head"><span>HP</span><strong>{{ creature.hp }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.hp }}%;"></div></div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-head"><span>Ataque</span><strong>{{ creature.attack }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.attack }}%;"></div></div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-head"><span>Defensa</span><strong>{{ creature.defense }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.defense }}%;"></div></div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-head"><span>Velocidad</span><strong>{{ creature.speed }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.speed }}%;"></div></div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-head"><span>Ataque especial</span><strong>{{ creature.special_attack }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.special_attack }}%;"></div></div>
+            </div>
+
+            <div class="stat-box">
+                <div class="stat-head"><span>Defensa especial</span><strong>{{ creature.special_defense }}</strong></div>
+                <div class="stat-bar"><div class="stat-bar__fill" style="width: {{ creature.special_defense }}%;"></div></div>
+            </div>
         </div>
     </section>
 
